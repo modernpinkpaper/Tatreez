@@ -31,6 +31,18 @@ Then open the address it prints. (Opening the files by double-clicking does not 
 2. Under "Branch", pick `main` and the `/ (root)` folder, then **Save**.
 3. After a minute your site is at `https://<your-user>.github.io/<repo>/`.
 
+## Sign-in and paywall: on or off
+
+Right now the site is **open access**: no sign-in, and every tool is free for everyone.
+
+The old setup (email sign-in, free plan limits, "Go Pro" paywall) is archived, not deleted. To bring it back:
+
+1. Open `js/config.js`.
+2. Find the line `openAccess: true,` near the top.
+3. Change `true` to `false` and save.
+
+That's it. Change it back to `true` to remove sign-in again.
+
 ## Change the name, prices and team
 
 Edit `js/config.js`. It holds the brand name, support email, Instagram link, prices, free-plan limits and the team list. The pages read from it.
@@ -43,7 +55,7 @@ Motifs are in `data/motifs.js`. Each motif is a small grid of letters; each lett
 
 ## What is "demo only" right now
 
-These parts work fully inside the browser, but are not connected to real services yet:
+These apply when `openAccess` is `false`. These parts work fully inside the browser, but are not connected to real services yet:
 
 - **Sign in.** The 6-digit code is shown on screen instead of being emailed. To go live, connect an email-code login service (for example Supabase Auth, Firebase Auth or Clerk) in `js/login.js` and `js/store.js` (`Account`).
 - **Saving.** Designs are saved in the browser (IndexedDB) on that one device. To sync across devices, save them to a database in `js/store.js` (`Designs`, `MyMotifs`).

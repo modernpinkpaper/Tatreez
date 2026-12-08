@@ -117,3 +117,8 @@ label.field { display: block; font: 500 13px var(--font-ui); margin: 12px 0 6px;
 
 .lang-chip { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--cream-line); background: #fff; font: 600 15px "Noto Naskh Arabic", var(--font-ui); cursor: pointer; color: var(--ink); }
 .lang-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Open access (CONFIG.openAccess = true): hide sign-in and paywall bits */
+html.open-access .badge-pro, html.open-access .badge-free,
+html.open-access .side-plan, html.open-access .slots-bar, html.open-access .limit-banner,
+html.open-access #pricing, html.open-access .paid-only { display: none !important; }

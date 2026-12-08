@@ -43,8 +43,16 @@ const LS = {
 export { LS };
 
 // ---------- account ----------
+// Lets CSS hide sign-in and paywall bits (Pro badges, plan box) while open access is on.
+if (typeof document !== 'undefined') document.documentElement.classList.toggle('open-access', !!CONFIG.openAccess);
+
 export const Account = {
-  user() { return LS.get('user', null); },
+  // With open access there is no sign-in: a local "guest" profile is made on first visit.
+  user() {
+    let u = LS.get('user', null);
+    if (!u && CONFIG.openAccess) { u = { email: '', name: '', plan: 'free', guest: true, createdAt: Date.now(), slotsUsed: 0, heardFrom: null }; LS.set('user', u); }
+    return u;
+  },
   signIn(email) {
     let u = LS.get('user', null);
     if (!u || u.email !== email) u = { email, name: '', plan: 'free', createdAt: Date.now(), slotsUsed: 0, heardFrom: null };
@@ -52,8 +60,9 @@ export const Account = {
   },
   update(patch) { const u = { ...LS.get('user', {}), ...patch }; LS.set('user', u); return u; },
   signOut() { LS.del('user'); },
-  isPro() { return (LS.get('user', {}) || {}).plan === 'pro'; },
+  isPro() { return CONFIG.openAccess || (LS.get('user', {}) || {}).plan === 'pro'; },
   requireUser(next) {
+    if (CONFIG.openAccess) return this.user();
     const u = LS.get('user', null);
     if (!u) { location.href = 'login.html?next=' + encodeURIComponent(next || location.pathname.split('/').pop() + location.search); return null; }
     return u;

@@ -2,6 +2,7 @@
 // DEMO MODE: there is no email server yet, so the code is shown on screen.
 // To go live, send the code from a server (for example Supabase Auth or Firebase Auth).
 import { Account } from './store.js';
+import { CONFIG } from './config.js';
 import { t, apply } from './i18n.js';
 import { $, $$, h, logoHTML, langToggle } from './ui.js';
 
@@ -10,6 +11,8 @@ langToggle($('#lang-chip'));
 apply(document);
 
 const params = new URLSearchParams(location.search);
+// With open access there is no sign-in: skip straight to where the person was going.
+if (CONFIG.openAccess) { const n = params.get('next') || 'dashboard.html'; location.replace(/^[\w./?=&%-]+$/.test(n) && !n.includes('//') ? n : 'dashboard.html'); }
 const next = params.get('next') || 'dashboard.html';
 const go = () => { location.href = /^[\w./?=&%-]+$/.test(next) && !next.includes('//') ? next : 'dashboard.html'; };
 

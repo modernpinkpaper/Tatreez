@@ -4,12 +4,13 @@ import { t, apply } from './i18n.js';
 import { logoHTML, langToggle, $, $$ } from './ui.js';
 import { Account } from './store.js';
 
-export function startHref() { return Account.user() ? 'dashboard.html' : 'login.html'; }
+export function startHref() { return CONFIG.openAccess || Account.user() ? 'dashboard.html' : 'login.html'; }
 
 export function renderHeader() {
   const el = $('#site-header');
   if (!el) return;
-  const signedIn = !!Account.user();
+  const open = CONFIG.openAccess;
+  const signedIn = open || !!Account.user();
   el.className = 'site-header';
   el.innerHTML = `
   <div class="wrap header-row">
@@ -17,7 +18,7 @@ export function renderHeader() {
     <nav class="main-nav" aria-label="Main">
       <a href="index.html#how" data-i18n="nav.how">How it works</a>
       <a href="index.html#motifs" data-i18n="nav.motifs">Motifs</a>
-      <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+      ${open ? '' : '<a href="pricing.html" data-i18n="nav.pricing">Pricing</a>'}
       <a href="index.html#story" data-i18n="nav.story">Our story</a>
     </nav>
     <div class="header-actions">
@@ -104,6 +105,14 @@ export function renderPricing(root) {
 }
 
 export function faqItems() {
+  if (CONFIG.openAccess) return [
+    [t('faq.q1open', 'Is it free to use?'), t('faq.a1open', 'Yes. Every tool is free: the whole motif library, any canvas size, unlimited designs, a reference photo behind the grid, and PNG, PDF, OXS and thread list exports. No sign-up needed.')],
+    [t('faq.q6open', 'Where are my designs saved?'), t('faq.a6open', 'In your browser, on this device. Use Settings → Download backup to keep a copy or move your designs to another computer.')],
+    ...faqItemsArchived().slice(2),
+  ];
+  return faqItemsArchived();
+}
+function faqItemsArchived() {
   return [
     [t('faq.q1', 'Is it free to use?'), t('faq.a1', `Yes. The free plan includes the whole motif library, the full DMC thread catalog, an 8 × 8 inch canvas (112 × 112 stitches), ${CONFIG.free.maxDesigns} saved designs, and unlimited image exports. Free image exports come as a share card with your design. With Pro you can also export the full size image. No credit card required.`)],
     [t('faq.q2', 'What’s included in Pro?'), t('faq.a2', `Pro adds unlimited designs, any canvas size and any stitch count, PDF chart and OXS exports, a thread list export, OXS import, a reference photo behind the grid, and PNG exports with grid lines or in stitched view. It’s $${CONFIG.prices.monthly} a month or $${CONFIG.prices.yearly} a year.`)],
@@ -132,6 +141,8 @@ export function renderFaq(root) {
 }
 
 export function initSite() {
+  // With open access there are no plans, so the pricing page sends people home.
+  if (CONFIG.openAccess && /pricing\.html$/.test(location.pathname)) { location.replace('index.html'); return; }
   renderHeader();
   renderFooter();
   apply(document);

@@ -16,7 +16,7 @@ let sort = LS.get('dashSort', 'recent'), query = '';
 
 function profile() {
   const u = Account.user();
-  const nm = u.name || u.email.split('@')[0];
+  const nm = u.name || (u.email ? u.email.split('@')[0] : t('prof.you', 'You'));
   $('#profile-name').textContent = nm;
   $('#avatar').textContent = (nm[0] || '?').toUpperCase();
   const pro = Account.isPro();
@@ -28,12 +28,14 @@ function profile() {
 $('#profile-btn').addEventListener('click', e => {
   const u = Account.user();
   menu(e.currentTarget, [
-    { heading: u.email },
+    // With open access there is no account, so no email, subscription or sign-out.
+    ...(CONFIG.openAccess ? [] : [{ heading: u.email }]),
     { label: u.name ? t('prof.rename', 'Edit your name') : t('prof.addName', 'Add your name'), fn: editName },
     { label: t('prof.settings', 'Settings'), fn: () => location.hash = 'settings' },
-    { label: t('prof.subscription', 'Subscription'), fn: () => location.hash = 'subscription' },
-    '-',
-    { label: t('prof.signOut', 'Sign out'), fn: () => { Account.signOut(); location.href = 'index.html'; } },
+    ...(CONFIG.openAccess ? [] : [
+      { label: t('prof.subscription', 'Subscription'), fn: () => location.hash = 'subscription' },
+      '-',
+      { label: t('prof.signOut', 'Sign out'), fn: () => { Account.signOut(); location.href = 'index.html'; } }]),
   ], { align: 'end' });
 });
 function editName() {
@@ -222,8 +224,8 @@ function viewSettings(root) {
     h('section', { class: 'panel-card' }, h('h2', {}, t('set.account', 'Account')),
       h('dl', { class: 'kv' },
         h('dt', {}, t('set.name', 'Name')), h('dd', {}, u.name || '—', ' ', h('button', { class: 'link-btn', onclick: editName }, t('set.edit', 'Edit'))),
-        h('dt', {}, t('set.email', 'Email')), h('dd', {}, u.email),
-        h('dt', {}, t('set.plan', 'Plan')), h('dd', {}, Account.isPro() ? 'Pro' : t('pr.free', 'Free')),
+        ...(CONFIG.openAccess ? [] : [h('dt', {}, t('set.email', 'Email')), h('dd', {}, u.email),
+          h('dt', {}, t('set.plan', 'Plan')), h('dd', {}, Account.isPro() ? 'Pro' : t('pr.free', 'Free'))]),
         h('dt', {}, t('set.language', 'Language')), h('dd', {}, document.documentElement.lang === 'ar' ? 'العربية' : 'English'))),
     h('p', { class: 'muted small' }, t('set.hint', 'More account settings — notifications and beyond — are coming soon.')),
     h('section', { class: 'panel-card' }, h('h2', {}, t('set.data', 'Your data')),
@@ -277,11 +279,11 @@ async function route() {
   if (v === 'shared') viewShared(root);
   else if (v === 'community') viewCommunity(root);
   else if (v === 'settings') viewSettings(root);
-  else if (v === 'subscription') viewSubscription(root);
+  else if (v === 'subscription' && !CONFIG.openAccess) viewSubscription(root);
   else await viewDesigns(root);
   apply(document);
 }
 window.addEventListener('hashchange', route);
 window.addEventListener('localechange', route);
 await route();
-if (new URLSearchParams(location.search).get('upgrade')) { history.replaceState(null, '', 'dashboard.html'); upgradeDialog('generic', { onUpgraded: route }); }
+if (new URLSearchParams(location.search).get('upgrade') && !CONFIG.openAccess) { history.replaceState(null, '', 'dashboard.html'); upgradeDialog('generic', { onUpgraded: route }); }

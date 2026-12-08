@@ -6,6 +6,9 @@ import { initSite, renderPricing, renderFaq, startHref } from './site.js';
 import { motifCanvas, drawX } from './draw.js';
 import { $, $$, h } from './ui.js';
 
+// With open access, say "no sign-up" instead of "no credit card".
+if (CONFIG.openAccess) { const nc = document.querySelector('[data-i18n="hero.noCard"]'); if (nc) { nc.dataset.i18n = 'hero.noSignup'; nc.textContent = 'No sign-up needed'; delete nc.dataset.en; } }
+
 const M = id => MOTIFS.find(m => m.id === id) || MOTIFS[0];
 export const THEME_LABEL = {
   geometric: ['Geometric', 'هندسية'], flowers: ['Flowers', 'ورود'], trees: ['Trees & Crops', 'أشجار ومحاصيل'], birds: ['Birds', 'طيور'],
