@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My designs — Ghurza Studio</title>
+<meta name="theme-color" content="#990066">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="dash">
+<aside class="dash-side" id="dash-side">
+  <a href="index.html" class="logo-link" id="dash-logo"></a>
+  <div class="side-label" data-i18n="side.workspace">Workspace</div>
+  <nav class="side-nav">
+    <a href="#designs" data-view="designs"><span class="ico">▦</span><span data-i18n="side.myDesigns">My designs</span></a>
+    <a href="#shared" data-view="shared"><span class="ico">⇄</span><span data-i18n="side.shared">Shared with me</span></a>
+    <a href="#community" data-view="community"><span class="ico">✦</span><span data-i18n="side.community">Community</span><span class="badge-soon" data-i18n="side.soon">soon</span></a>
+  </nav>
+  <div class="side-plan" id="side-plan"></div>
+</aside>
+<div class="dash-main">
+  <header class="dash-top">
+    <button class="icon-btn side-toggle" id="side-toggle" aria-label="Menu">☰</button>
+    <div class="dash-top-right">
+      <button class="lang-chip" id="lang-chip" type="button"></button>
+      <button class="profile-btn" id="profile-btn" aria-haspopup="menu"><span class="avatar-sm" id="avatar"></span><span id="profile-name"></span> ▾</button>
+    </div>
+  </header>
+  <main class="dash-content" id="view"></main>
+</div>
+<input type="file" id="oxs-input" accept=".oxs,.xml" hidden>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

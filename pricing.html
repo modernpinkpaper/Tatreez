@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pricing — Ghurza Studio</title>
+<meta name="description" content="Design Palestinian tatreez in your browser. Browse traditional motifs, choose DMC thread colors, and export printable stitch charts.">
+<meta name="theme-color" content="#990066">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="landing">
+<header id="site-header"></header>
+<main>
+<section class="pricing-sec" style="padding-top:72px"><div class="wrap">
+<h1 class="section-title center" data-i18n="pr.title">Free to start. Upgrade when you're ready.</h1>
+<p class="center lede-sm" data-i18n="pr.pageSub">Start free with the whole motif library. Go Pro when you need bigger canvases and printable charts.</p>
+<div id="pricing-root"></div>
+<table class="compare"><thead><tr><th data-i18n="cmp.feature">Feature</th><th data-i18n="pr.free">Free</th><th>Pro</th></tr></thead><tbody id="cmp"></tbody></table>
+</div></section>
+<section class="faq"><div class="wrap faq-grid"><div><h2 class="section-title" data-i18n="faq.title">Frequently asked questions</h2></div><div id="faq-root"></div></div></section>
+</main>
+<footer id="site-footer"></footer>
+<script type="module">import { initSite, renderPricing, renderFaq } from './js/site.js';
+import { t } from './js/i18n.js';
+initSite(); renderPricing(document.getElementById('pricing-root')); renderFaq(document.getElementById('faq-root'));
+const rows=()=>[[t('cmp.motifs','Whole motif library'),1,1],[t('cmp.dmc','DMC Floss and Pearl Cotton 8 catalog'),1,1],[t('cmp.tools','All drawing and selection tools'),1,1],[t('cmp.canvas','Canvas size'),'112 × 112',t('cmp.any','Any size')],[t('cmp.designs','Saved designs'),'2',t('cmp.unlimited','Unlimited')],[t('cmp.png','PNG share card'),1,1],[t('cmp.fullpng','Full size PNG, grid lines, stitched view'),0,1],[t('cmp.pdf','PDF stitch chart'),0,1],[t('cmp.oxs','OXS export and import'),0,1],[t('cmp.thread','Thread list export'),0,1],[t('cmp.photo','Reference photo behind the grid'),0,1],[t('cmp.layout','Arrange and center motifs'),0,1]];
+const draw=()=>{document.getElementById('cmp').innerHTML=rows().map(r=>'<tr><td>'+r[0]+'</td>'+[r[1],r[2]].map(v=>'<td class="'+(v===1?'yes':v===0?'no':'')+'">'+(v===1?'✓':v===0?'—':v)+'</td>').join('')+'</tr>').join('');};
+draw(); addEventListener('localechange',draw);</script>
+</body>
+</html>

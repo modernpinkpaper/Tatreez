@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Studio — Ghurza Studio</title>
+<meta name="theme-color" content="#990066">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body class="studio-body">
+<div class="studio" id="studio">
+  <header class="st-top">
+    <div class="st-top-l">
+      <a href="dashboard.html" class="st-logo" id="st-logo" aria-label="Go to my designs"></a>
+      <button class="st-btn" id="file-btn" aria-haspopup="menu"><span data-i18n="top.file">File</span> ▾</button>
+      <button class="icon-btn" id="undo-btn" aria-label="Undo" title="Undo (⌘Z)">↶</button>
+      <button class="icon-btn" id="redo-btn" aria-label="Redo" title="Redo (⇧⌘Z)">↷</button>
+      <button class="st-btn" id="size-btn" aria-haspopup="dialog"><span aria-hidden="true">⌗</span> <span id="size-label"></span> ▾</button>
+      <span class="save-state" id="save-state" role="status"></span>
+    </div>
+    <div class="st-top-c">
+      <button class="design-name" id="design-name" title="Edit design name"></button>
+    </div>
+    <div class="st-top-r">
+      <button class="st-btn" id="share-btn" disabled title="Coming soon">⇪ <span data-i18n="top.share">Share</span> <span class="badge-soon" data-i18n="top.soon">Soon</span></button>
+      <button class="btn btn-primary btn-sm" id="export-btn">⤓ <span data-i18n="top.export">Export</span></button>
+      <button class="icon-btn st-more" id="more-btn" aria-label="More">⋯</button>
+    </div>
+  </header>
+
+  <div class="st-body">
+    <nav class="st-rail" id="rail" aria-label="Panels">
+      <button data-panel="motifs"><span class="ri">▦</span><span data-i18n="rail.motifs">Motifs</span></button>
+      <button data-panel="tools"><span class="ri">✎</span><span data-i18n="rail.tools">Tools</span></button>
+      <button data-panel="colors"><span class="ri">◐</span><span data-i18n="rail.colors">Colors</span></button>
+      <button data-panel="layers"><span class="ri">☰</span><span data-i18n="rail.layers">Layers</span></button>
+    </nav>
+    <aside class="st-panel" id="panel" aria-live="polite"></aside>
+    <div class="panel-resize" id="panel-resize" title="Drag to resize · Double-click to reset" role="separator"></div>
+
+    <section class="st-stage" id="stage">
+      <canvas id="cv" aria-label="Design canvas"></canvas>
+      <div class="stitch-bar" id="stitch-bar"></div>
+      <div class="ctx-bar" id="ctx-bar" hidden></div>
+      <div class="ref-chip" id="ref-chip" hidden></div>
+      <div class="stage-hint" id="stage-hint" hidden></div>
+      <div class="empty-canvas" id="empty-canvas" hidden>
+        <div class="ec-plus">+</div>
+        <b data-i18n="ec.title">Your canvas is empty</b>
+        <span data-i18n="ec.body">Drag a motif from the library, or pick a tool to start drawing</span>
+      </div>
+      <div class="view-only-banner" id="view-only" hidden></div>
+      <div class="drop-overlay" id="drop-overlay" hidden><div><b data-i18n="drop.title">Drop to add a reference image</b><span data-i18n="drop.body">It goes behind the grid so you can stitch over it. It's never part of your pattern.</span></div></div>
+    </section>
+  </div>
+
+  <footer class="st-bottom" id="bottom">
+    <span class="bb-dim" id="bb-dim"></span>
+    <span class="bb-filled" id="bb-filled"></span>
+    <span class="bb-cursor" id="bb-cursor" aria-label="Cursor position">—, —</span>
+    <button class="fabric-chip" id="fabric-chip"></button>
+    <span class="bb-hint" id="bb-hint"></span>
+    <span class="bb-spacer"></span>
+    <button class="icon-btn" id="zoom-fit" title="Fit design to screen" aria-label="Fit design to screen">⤢</button>
+    <button class="zoom-pct" id="zoom-pct" title="Reset zoom to 100%"></button>
+    <input type="range" id="zoom" min="-3" max="2.08" step="0.01" aria-label="Zoom">
+    <div class="seg" id="view-mode" role="radiogroup" aria-label="View mode">
+      <button data-view="block" data-i18n="vm.block">Color Block</button>
+      <button data-view="stitch" data-i18n="vm.stitch">Stitch</button>
+      <button data-view="symbol" data-i18n="vm.symbol">Symbol</button>
+    </div>
+    <button class="icon-btn" id="ruler-btn" title="Real-size ruler (inches)" aria-label="Real-size ruler">📏</button>
+    <button class="help-btn" id="help-btn" aria-label="Help">?</button>
+  </footer>
+</div>
+<div class="studio-msg" id="studio-msg" hidden></div>
+<input type="file" id="ref-input" accept="image/jpeg,image/png,image/webp,image/heic,image/gif" hidden>
+<input type="file" id="oxs-input" accept=".oxs,.xml" hidden>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/studio/main.js"></script>
+</body>
+</html>

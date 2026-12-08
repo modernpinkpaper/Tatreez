@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghurza Studio — Design tatreez in your browser</title>
+<meta name="description" content="Design Palestinian tatreez in your browser. Browse traditional motifs, choose DMC thread colors, and export printable stitch charts.">
+<meta name="theme-color" content="#990066">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="landing">
+<header id="site-header"></header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill" id="hero-pill"></span>
+        <h1 class="display"><span data-i18n="hero.l1">Stitch it here first.</span><br><span class="accent" data-i18n="hero.l2">Then make it yours.</span></h1>
+        <p class="lede" data-i18n="hero.lede">A design studio made for tatreez. Place traditional motifs, pick real DMC threads, and print a clean chart, stitch by stitch.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg js-start" href="login.html" data-i18n="cta.start">Start designing free</a>
+          <span class="muted small" data-i18n="hero.noCard">No credit card required</span>
+        </div>
+        <div class="hero-team">
+          <div class="avatars" id="hero-avatars"></div>
+          <p><span data-i18n="hero.team">Made for stitchers in Palestine and across the diaspora.</span> <a href="#story" data-i18n="hero.meet">Meet the team</a></p>
+        </div>
+      </div>
+      <div class="hero-demo">
+        <div class="browser">
+          <div class="browser-bar"><span></span><span></span><span></span><div class="browser-url">ghurza.studio/studio</div></div>
+          <div class="demo-studio" aria-label="Animated preview of the studio">
+            <div class="demo-top"><b class="demo-logo"></b><span>File ▾</span><span class="demo-dim">↶ ↷</span><span>⌗ 112 × 112 ▾</span><span class="demo-saved">● All changes saved</span><span class="demo-title">Untitled Design</span><span class="demo-export">⤓ Export</span></div>
+            <div class="demo-body">
+              <div class="demo-rail"><i class="on">▦<small>Motifs</small></i><i>✎<small>Tools</small></i><i>◐<small>Colors</small></i><i>☰<small>Layers</small></i></div>
+              <div class="demo-panel">
+                <div class="demo-h">Motifs</div>
+                <div class="demo-search">⌕ Search motifs…</div>
+                <div class="demo-grid" id="demo-grid"></div>
+              </div>
+              <div class="demo-canvas"><canvas id="demo-canvas" width="440" height="330"></canvas><div class="demo-hint" id="demo-hint">Click a motif, then click the canvas to place it</div></div>
+            </div>
+            <div class="demo-bottom"><span>112 × 112 stitches (8 × 8 in)</span><span id="demo-filled">0 filled</span><span class="demo-modes"><b>Color Block</b> Stitch Symbol</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTIF STRIP -->
+  <section class="strip" aria-hidden="true"><div class="wrap strip-row" id="strip"></div></section>
+
+  <!-- PRACTICE -->
+  <section class="practice">
+    <div class="wrap">
+      <h2 class="section-title center" data-i18n="practice.title">Wherever you are in your practice</h2>
+      <div class="practice-cards">
+        <article class="pcard">
+          <div class="pcard-icon">⌖</div>
+          <h3 data-i18n="practice.roots.t">Reconnecting with your roots</h3>
+          <p data-i18n="practice.roots.b">Find a motif linked to your family’s region, place it on the canvas, and see it in colors you choose.</p>
+          <a href="#motifs" class="arrow-link" data-i18n="practice.roots.l">Browse the library</a>
+        </article>
+        <article class="pcard">
+          <div class="pcard-icon">▤</div>
+          <h3 data-i18n="practice.teach.t">Teaching tatreez</h3>
+          <p data-i18n="practice.teach.b">Design once, export a clean stitch chart, and reuse it across every class or kit.</p>
+          <a href="#how" class="arrow-link" data-i18n="practice.teach.l">See the chart exports</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2 class="section-title center" data-i18n="how.title">From blank canvas to finished chart</h2>
+      <p class="center muted lede-sm" data-i18n="how.sub">Four steps. Right at your fingertips.</p>
+      <div class="steps-nav">
+        <div class="steps-tabs" role="tablist">
+          <button role="tab" class="step-tab on" data-step="0"><b>01</b> <span data-i18n="how.s1">Pick a motif</span></button>
+          <button role="tab" class="step-tab" data-step="1"><b>02</b> <span data-i18n="how.s2">Place it on canvas</span></button>
+          <button role="tab" class="step-tab" data-step="2"><b>03</b> <span data-i18n="how.s3">Choose your thread</span></button>
+          <button role="tab" class="step-tab" data-step="3"><b>04</b> <span data-i18n="how.s4">Export and stitch</span></button>
+        </div>
+        <div class="steps-arrows">
+          <button class="circle-btn" id="step-prev" aria-label="Previous step">‹</button>
+          <button class="circle-btn primary" id="step-next" aria-label="Next step">›</button>
+        </div>
+      </div>
+      <div class="steps-viewport">
+        <div class="steps-track" id="steps-track">
+          <div class="step-slide">
+            <div class="step-copy"><div class="eyebrow" data-i18n="how.k1">Step 1 of 4</div><h3 data-i18n="how.s1">Pick a motif</h3><p data-i18n="how.b1">Search or browse the whole library by theme, place, size or color.</p><div class="tags"><span data-i18n="how.t.theme">Theme</span><span data-i18n="how.t.place">Place</span><span data-i18n="how.t.size">Size</span></div></div>
+            <div class="step-art"><div class="mini-card"><div class="mini-search">⌕ <span data-i18n="how.search">Search motifs</span></div><div class="mini-grid" id="mini-grid"></div></div></div>
+          </div>
+          <div class="step-slide">
+            <div class="step-copy"><div class="eyebrow" data-i18n="how.k2">Step 2 of 4</div><h3 data-i18n="how.s2">Place it on canvas</h3><p data-i18n="how.b2">Click, place, mirror and rotate. Everything snaps to the grid.</p><div class="tags"><span data-i18n="how.t.mirror">Mirror</span><span data-i18n="how.t.rotate">Rotate</span><span data-i18n="how.t.snap">Snap to grid</span></div></div>
+            <div class="step-art"><div class="mini-card"><canvas id="place-art" width="360" height="240"></canvas><div class="mini-tools"><span>⇋ H</span><span>⇅ V</span><span>⟳ 90°</span></div></div></div>
+          </div>
+          <div class="step-slide">
+            <div class="step-copy"><div class="eyebrow" data-i18n="how.k3">Step 3 of 4</div><h3 data-i18n="how.s3">Choose your thread</h3><p data-i18n="how.b3">Pick from real DMC colors and watch your skein count update live.</p><div class="tags"><span data-i18n="how.t.dmc">DMC colors</span><span data-i18n="how.t.skein">Live skein count</span></div></div>
+            <div class="step-art"><div class="mini-card thread-card" id="thread-art"></div></div>
+          </div>
+          <div class="step-slide">
+            <div class="step-copy"><div class="eyebrow" data-i18n="how.k4">Step 4 of 4</div><h3 data-i18n="how.s4">Export and stitch</h3><p data-i18n="how.b4">Download a PNG, a PDF stitch chart, or an OXS file, and start stitching.</p><div class="tags"><span>PNG</span><span data-i18n="how.t.pdf">PDF chart</span><span>OXS</span></div></div>
+            <div class="step-art"><div class="mini-card export-art"><canvas id="export-art" width="230" height="230"></canvas><div class="export-meta"><b id="export-name"></b><span id="export-size"></span><div class="export-btns"><span>PNG</span><span>PDF</span><span>OXS</span></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTIF LIBRARY -->
+  <section class="library" id="motifs">
+    <div class="wrap library-grid">
+      <div class="library-copy">
+        <div class="eyebrow" data-i18n="lib.k">The motif library</div>
+        <h2 class="section-title" id="lib-title"></h2>
+        <p class="lede-sm" data-i18n="lib.b">Every motif is tagged by theme, and by place where it is closely linked to one, so you are not just choosing a pattern. You are choosing a story.</p>
+        <dl class="stats" id="lib-stats"></dl>
+        <a class="btn btn-primary js-start" href="login.html" data-i18n="lib.cta">Browse the motif library</a>
+        <p class="small muted" data-i18n="lib.note">Motifs drawn in the traditional style for this studio</p>
+      </div>
+      <div>
+        <div class="chips" id="lib-chips" role="tablist"></div>
+        <div class="lib-cards" id="lib-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <figure class="story-figure"><canvas id="story-art" width="480" height="600" aria-hidden="true"></canvas><figcaption class="muted small" data-i18n="story.caption">Add a photo of your own work here.</figcaption></figure>
+      <div class="story-copy">
+        <div class="eyebrow" data-i18n="story.k">Why we built this</div>
+        <h2 class="display-2"><span data-i18n="story.h1">Tatreez is a living practice.</span> <span class="accent" data-i18n="story.h2">So is how we build.</span></h2>
+        <p data-i18n="story.p1">Tatreez isn’t something to keep behind glass. It’s something you <em>do</em>, passed hand to hand, stitch by stitch.</p>
+        <p data-i18n="story.p2">For a long time, planning a piece meant grid paper, pencils and scattered reference books. We wanted one place where a stitcher can try ideas, count threads and print a chart they trust.</p>
+        <blockquote data-i18n="story.quote">Every motif placed on the canvas is a small way of keeping the practice alive.</blockquote>
+        <p data-i18n="story.p3">Edit this story in index.html to tell your own: who you are, where your family is from, and why you started.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="team.k">Meet the team</div>
+      <h2 class="section-title" data-i18n="team.h">Built by stitchers, for stitchers.</h2>
+      <p class="lede-sm" data-i18n="team.b">Each of us chose a motif that speaks to us. Together, they map where this studio comes from.</p>
+      <div class="team-cards" id="team-cards"></div>
+      <div id="advisors"></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-sec" id="pricing">
+    <div class="wrap">
+      <h2 class="section-title center" data-i18n="pr.title">Free to start. Upgrade when you're ready.</h2>
+      <div id="pricing-root"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="wrap faq-grid">
+      <div><h2 class="section-title" data-i18n="faq.title">Frequently asked questions</h2><p class="muted"><span data-i18n="faq.still">Still have a question? Write to us at</span> <a id="faq-mail"></a>.</p></div>
+      <div id="faq-root"></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="wrap final-row">
+      <canvas class="cta-art" id="cta-left" width="112" height="112" aria-hidden="true"></canvas>
+      <div class="center"><h2 class="display-2 white" data-i18n="final.h">Your practice belongs here.</h2><a class="btn btn-white btn-lg js-start" href="login.html" data-i18n="cta.start">Start designing free</a></div>
+      <canvas class="cta-art" id="cta-right" width="112" height="112" aria-hidden="true"></canvas>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="js/landing.js"></script>
+</body>
+</html>

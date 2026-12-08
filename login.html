@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log in — Ghurza Studio</title>
+<meta name="theme-color" content="#990066">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="auth">
+<div class="auth-top"><a href="index.html" id="auth-logo" class="logo-link"></a><button class="lang-chip" id="lang-chip" type="button"></button></div>
+<main class="auth-main">
+  <!-- step 1: email -->
+  <form class="auth-card" id="step-email" novalidate>
+    <h1 data-i18n="auth.emailTitle">Let's start your canvas</h1>
+    <p class="muted" data-i18n="auth.emailSub">We'll check if you have an account, and help create one if you don't.</p>
+    <label class="field" for="email" data-i18n="auth.email">Email</label>
+    <input class="input" id="email" type="email" autocomplete="email" required placeholder="your@email.com" data-i18n-attr="placeholder:auth.emailPh">
+    <p class="form-error" id="email-error" role="alert"></p>
+    <button class="btn btn-primary btn-block" type="submit" id="send-code" data-i18n="auth.sendCode">Send my code</button>
+  </form>
+
+  <!-- step 2: code -->
+  <form class="auth-card" id="step-code" hidden novalidate>
+    <button class="link-btn" type="button" id="code-back" data-i18n="auth.back">‹ Back</button>
+    <h1 data-i18n="auth.codeTitle">Check your inbox</h1>
+    <p class="muted"><span data-i18n="auth.codeBefore">We sent a 6-digit code to</span> <b id="code-email"></b><span data-i18n="auth.codeAfter">. Enter it below to open your canvas.</span></p>
+    <div class="demo-note small" id="demo-code"></div>
+    <label class="field" for="code" data-i18n="auth.codeLabel">6-digit code</label>
+    <div class="code-boxes" id="code-boxes"></div>
+    <p class="form-error" id="code-error" role="alert"></p>
+    <button class="btn btn-primary btn-block" type="submit" id="code-continue" data-i18n="auth.continue">Continue</button>
+    <p class="small muted center"><span data-i18n="auth.didntGet">Didn't get it?</span> <button class="link-btn" type="button" id="resend" data-i18n="auth.resend">Resend code</button> <span id="resend-timer"></span></p>
+    <p class="small muted center" data-i18n="auth.fineprint">For your security, each code works one time only and expires after a short time.</p>
+  </form>
+
+  <!-- step 3: name -->
+  <form class="auth-card" id="step-name" hidden novalidate>
+    <h1 data-i18n="auth.youreIn">You're in.</h1>
+    <p class="muted" data-i18n="auth.nameIntro">Your canvas is ready. What should we call you? This is how you'll show up if you share a design.</p>
+    <label class="field" for="first-name" data-i18n="auth.firstName">First name</label>
+    <input class="input" id="first-name" autocomplete="given-name" placeholder="e.g. Lina" data-i18n-attr="placeholder:auth.namePh">
+    <fieldset class="heard">
+      <legend class="field" data-i18n="auth.heard">How did you hear about us?</legend>
+      <p class="small muted" data-i18n="auth.heardHint">Optional. It helps us reach more stitchers.</p>
+      <div class="heard-opts" id="heard-opts"></div>
+    </fieldset>
+    <button class="btn btn-primary btn-block" type="submit" id="start-designing" data-i18n="auth.start">Start designing</button>
+  </form>
+</main>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

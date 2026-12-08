@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy — Ghurza Studio</title>
+<meta name="description" content="Design Palestinian tatreez in your browser. Browse traditional motifs, choose DMC thread colors, and export printable stitch charts.">
+<meta name="theme-color" content="#990066">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="landing">
+<header id="site-header"></header>
+<main>
+<section class="page"><div class="wrap">
+<h1 data-i18n="priv.h">Privacy Policy</h1><p class="muted" data-i18n="priv.date">Last updated: December 2026</p>
+<p data-i18n="priv.p0">This is a starting template. Have it checked by someone who knows the law where you operate before you launch.</p>
+<h2 data-i18n="priv.h1">What we keep</h2><p data-i18n="priv.p1">Right now your account details, designs, saved motifs and settings are stored in your own browser on your own device. They are not sent to our servers. If you clear your browser data, they are removed.</p>
+<h2 data-i18n="priv.h2">Photos you add</h2><p data-i18n="priv.p2">Reference photos you place behind the grid stay inside the design on your device. They are never part of the pattern or the exported chart unless you choose to include them in a PNG or PDF.</p>
+<h2 data-i18n="priv.h3">Payments</h2><p data-i18n="priv.p3">When payments are switched on, they will be handled by a payment provider. We will not see or store your card number.</p>
+<h2 data-i18n="priv.h4">Contact</h2><p><span data-i18n="priv.p4">Questions? Write to</span> <a class="js-mail"></a>.</p>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<script type="module">import { initSite } from './js/site.js'; import { CONFIG } from './js/config.js';
+initSite(); document.querySelectorAll('.js-mail').forEach(a=>{a.href='mailto:'+CONFIG.supportEmail;a.textContent=CONFIG.supportEmail;});</script>
+</body>
+</html>
